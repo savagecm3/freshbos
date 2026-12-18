@@ -1,0 +1,40 @@
+name: Bug report
+description: Something in Freshbos is broken or behaves unexpectedly.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not paste real customer data, invoices, tokens or passwords.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+  - type: dropdown
+    id: deployment
+    attributes:
+      label: How do you run Freshbos?
+      options:
+        - Cloudflare Workers (pnpm run deploy)
+        - Local development (pnpm run dev)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      render: shell

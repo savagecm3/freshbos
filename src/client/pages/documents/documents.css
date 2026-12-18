@@ -1,0 +1,300 @@
+/* Paper document sheet, status banner and editor styles (invoices, estimates, proposals, portal). */
+.ui-doc-status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  margin: -6px -40px 18px;
+  font-size: 14px;
+  color: var(--ui-navy);
+  position: relative;
+}
+.ui-doc-status-banner--overdue {
+  background: #f8c8d0;
+}
+.ui-doc-status-banner--paid {
+  background: #cce7b3;
+}
+.ui-doc-status-banner--draft {
+  background: #e2e8f0;
+}
+.ui-doc-status-banner--sent {
+  background: #fcebb6;
+}
+.ui-paper-value {
+  font-size: 13.5px;
+  color: #111827;
+  line-height: 1.45;
+}
+.ui-paper-amount-due-box {
+  text-align: right;
+}
+.ui-paper-amount-due-value {
+  font-size: 36px;
+  font-weight: 500;
+  color: #000000;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-top: 2px;
+}
+.ui-paper-divider {
+  height: 3px;
+  background: var(--paper-accent, #1e293b);
+  border: 0;
+  margin: 34px 0 10px;
+}
+.ui-paper-lines-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.ui-paper-lines-table th {
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--paper-accent, #1e293b);
+  padding: 6px 8px 12px;
+}
+.ui-paper-lines-table th:first-child,
+.ui-paper-lines-table td:first-child {
+  padding-left: 0;
+}
+.ui-paper-lines-table th:last-child,
+.ui-paper-lines-table td:last-child {
+  padding-right: 0;
+  text-align: right;
+}
+.ui-paper-lines-table th:nth-child(2),
+.ui-paper-lines-table td:nth-child(2),
+.ui-paper-lines-table th:nth-child(3),
+.ui-paper-lines-table td:nth-child(3) {
+  text-align: right;
+}
+.ui-paper-lines-table td {
+  padding: 13px 8px;
+  border-bottom: 1px solid #d8dee6;
+  font-size: 13.5px;
+  color: #111827;
+  vertical-align: top;
+}
+.ui-paper-line-title {
+  font-weight: 500;
+  color: #111827;
+  font-size: 13.5px;
+}
+.ui-paper-line-desc {
+  color: #4b5563;
+  font-size: 12.5px;
+  margin-top: 2px;
+  white-space: pre-line;
+}
+.ui-paper-totals-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 22px;
+}
+.ui-paper-totals {
+  width: 340px;
+  max-width: 100%;
+  margin-left: auto;
+  font-size: 13.5px;
+}
+.ui-paper-totals-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+}
+.ui-paper-totals-row.is-total {
+  border-top: 1px solid #cbd5e1;
+  margin-top: 6px;
+  padding-top: 10px;
+  font-weight: 600;
+}
+.ui-paper-totals-row.is-amount-due {
+  border-top: 3px double #cbd5e1;
+  border-bottom: 1px solid #cbd5e1;
+  margin-top: 6px;
+  padding: 10px 0;
+  font-weight: 600;
+}
+.ui-paper-totals-row.is-amount-due .ui-paper-totals-label {
+  color: var(--paper-accent, #1e293b);
+}
+.ui-paper-totals-label {
+  color: #334155;
+}
+.ui-paper-totals-val {
+  color: #111827;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.ui-paper-footer {
+  margin-top: 40px;
+  display: grid;
+  gap: 22px;
+}
+.ui-paper-footer-text {
+  font-size: 13px;
+  color: #1f2937;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+.ui-paper-editor .page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+.ui-paper-editor .page-title {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--ui-navy);
+}
+.ui-paper-editor .page-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ui-paper-editor .ui-settings-panel-header {
+  padding: 14px 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ui-navy);
+  border-bottom: 1px solid var(--border);
+  background: #f8fafc;
+}
+.ui-paper-editor .ui-settings-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.ui-paper-editor .ui-settings-item:hover {
+  background: #f8fafc;
+}
+.ui-paper-editor .ui-settings-item-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ui-navy);
+}
+.ui-paper-editor .ui-settings-item-sub {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.ui-paper-editor .ui-settings-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.ui-detail-banner-wrap .ui-doc-status-banner {
+  margin: 0 !important;
+  border-radius: 6px;
+}
+
+/* Invoice / estimate attachments (pages/documents/attachments.tsx, and the client portal). */
+.doc-attachments h2,
+.doc-attachments h3,
+.doc-attachments .ui-paper-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.doc-attachments.compact {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px dashed #cbd5e1;
+}
+.doc-attachments-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.doc-attachments-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--border, #e2e8f0);
+  border-radius: 6px;
+  background: #f8fafc;
+}
+.doc-attachments-list a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  font-size: 13.5px;
+}
+.doc-attachments-list a:hover .doc-attachments-name {
+  text-decoration: underline;
+}
+.doc-attachments-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.doc-attachments-size,
+.doc-attachments-hint,
+.doc-attachments-empty {
+  color: var(--text-muted, #64748b);
+  font-size: 12.5px;
+}
+.doc-attachments-empty {
+  margin: 0 0 12px;
+}
+.doc-attachments-hint {
+  margin-left: 10px;
+}
+/* Document templates (Settings → Brand Appearance → Template Style). Modern is the default look above.
+ * Classic: an accent band along the top of the sheet, a thin rule and spaced capital labels.
+ * Simple: no accent fills or heavy rules; labels and table headings in muted ink. */
+.ui-paper-sheet.ui-paper-tpl-classic {
+  border-top: 8px solid var(--paper-accent, #1e293b);
+}
+.ui-paper-tpl-classic .ui-paper-divider {
+  height: 1px;
+}
+.ui-paper-tpl-classic .ui-paper-label,
+.ui-paper-tpl-classic .ui-paper-lines-table th {
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-size: 11.5px;
+}
+.ui-paper-tpl-classic .ui-paper-sender strong {
+  color: var(--paper-accent, #1e293b);
+}
+.ui-paper-tpl-simple .ui-paper-divider {
+  height: 1px;
+  background: #cbd5e1;
+}
+.ui-paper-tpl-simple .ui-paper-label,
+.ui-paper-tpl-simple .ui-paper-lines-table th,
+.ui-paper-tpl-simple .ui-paper-totals-row.is-amount-due .ui-paper-totals-label {
+  color: #475569;
+}
+
+/* An invoice's payment schedule, under the totals. */
+.ui-paper-schedule {
+  margin-top: 28px;
+}
+.ui-paper-schedule .ui-paper-table {
+  margin-top: 8px;
+}

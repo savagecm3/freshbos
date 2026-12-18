@@ -1,0 +1,86 @@
+import { physical, rootRoute, route } from "@tanstack/virtual-file-routes";
+
+/**
+ * The route list. TanStack Start generates src/routeTree.gen.ts from it.
+ *
+ * - UI routes are listed explicitly and are all direct children of the root, so every route id is
+ *   exactly its URL path (pages use `useParams({ from: "/invoices/$invoiceId" })`). Each file under
+ *   ./app is a thin wrapper that renders an existing page from src/client/pages.
+ * - API routes are ordinary file routes under ./api (server handlers only, see
+ *   docs/api-architecture.md). They are mounted at /api.
+ *
+ * Static paths win over `$param` paths regardless of order.
+ */
+export const routeConfig = rootRoute("__root.tsx", [
+  route("/bills/new", "app/bills.new.tsx"),
+  route("/", "app/index.tsx"),
+  route("/login", "app/login.tsx"),
+  route("/clients/new", "app/clients.new.tsx"),
+  route("/invoices/new", "app/invoices.new.tsx"),
+  route("/estimates/new", "app/estimates.new.tsx"),
+  route("/expenses/new", "app/expenses.new.tsx"),
+  route("/items/new", "app/items.new.tsx"),
+  route("/projects/new", "app/projects.new.tsx"),
+  route("/vendors/new", "app/vendors.new.tsx"),
+  route("/clients/$clientId/edit", "app/clients.$clientId.edit.tsx"),
+  route("/invoices/$invoiceId/edit", "app/invoices.$invoiceId.edit.tsx"),
+  route("/estimates/$estimateId/edit", "app/estimates.$estimateId.edit.tsx"),
+  route("/expenses/$expenseId/edit", "app/expenses.$expenseId.edit.tsx"),
+  route("/expenses/$expenseId", "app/expenses.$expenseId.tsx"),
+  route("/projects/$projectId/edit", "app/projects.$projectId.edit.tsx"),
+  route("/items/$itemId/edit", "app/items.$itemId.edit.tsx"),
+  route("/checkout/$slug", "app/checkout.$slug.tsx"),
+  route("/c/$slug", "app/c.$slug.tsx"),
+  route("/portal", "app/portal.tsx"),
+  route("/view/invoice/$invoiceId", "app/view.invoice.$invoiceId.tsx"),
+  route("/view/estimate/$estimateId", "app/view.estimate.$estimateId.tsx"),
+  route("/clients", "app/clients.tsx"),
+  route("/clients/$clientId", "app/clients.$clientId.tsx"),
+  route("/estimates", "app/estimates.tsx"),
+  route("/estimates/$estimateId", "app/estimates.$estimateId.tsx"),
+  route("/invoices", "app/invoices.tsx"),
+  route("/invoices/$invoiceId", "app/invoices.$invoiceId.tsx"),
+  route("/recurring-templates", "app/recurring-templates.tsx"),
+  route(
+    "/recurring-expenses/$recurringExpenseId/edit",
+    "app/recurring-expenses.$recurringExpenseId.edit.tsx",
+  ),
+  route("/recurring-expenses", "app/recurring-expenses.tsx"),
+  route("/mileage", "app/mileage.tsx"),
+  route("/retainers", "app/retainers.tsx"),
+  route("/payments", "app/payments.tsx"),
+  route("/online-payments", "app/online-payments.tsx"),
+  route("/payments/online", "app/payments.online.tsx"),
+  route("/checkout-links", "app/checkout-links.tsx"),
+  route("/payments/checkout-links", "app/payments.checkout-links.tsx"),
+  route("/expenses", "app/expenses.tsx"),
+  route("/bills", "app/bills.tsx"),
+  route("/vendors", "app/vendors.tsx"),
+  route("/uploads", "app/uploads.tsx"),
+  route("/projects", "app/projects.tsx"),
+  route("/projects/$projectId", "app/projects.$projectId.tsx"),
+  route("/time-tracking", "app/time-tracking.tsx"),
+  route("/accounting", "app/accounting.tsx"),
+  route("/journal-entries", "app/journal-entries.tsx"),
+  route("/tax-payments", "app/tax-payments.tsx"),
+  route("/accounts", "app/accounts.tsx"),
+  route("/reports", "app/reports.tsx"),
+  route("/reports/$reportId", "app/reports.$reportId.tsx"),
+  route("/settings/import", "app/settings.import.tsx"),
+  route("/settings/mcp", "app/settings.mcp.tsx"),
+  route("/settings/webhooks", "app/settings.webhooks.tsx"),
+  route("/settings/ai", "app/settings.ai.tsx"),
+  route("/settings/backups", "app/settings.backups.tsx"),
+  route("/settings/$section", "app/settings.$section.tsx"),
+  route("/apps", "app/apps.tsx"),
+  route("/team-members", "app/team-members.tsx"),
+  route("/items", "app/items.tsx"),
+  route("/banking", "app/banking.tsx"),
+  route("/banking/reconcile", "app/banking.reconcile.tsx"),
+  route("/banking/reconcile/$reconciliationId", "app/banking.reconcile.$reconciliationId.tsx"),
+  route("/settings", "app/settings.tsx"),
+  route("/reset-password", "app/reset-password.tsx"),
+  route("/recovery", "app/recovery.tsx"),
+  route("/oauth/consent", "app/oauth.consent.tsx"),
+  physical("/api", "api"),
+]);

@@ -1,0 +1,25 @@
+freshbooks-token.json
+*token*.json
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+credentials.ts
+node_modules
+dist/
+.vite/
+.cloudflare/
+.wrangler/
+.tanstack/
+data/
+freshbos.sqlite*
+*.db
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+
+# Old local research notes and screenshots (private; never commit)
+ui-reserach/
+.vitest/

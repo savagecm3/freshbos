@@ -1,0 +1,67 @@
+# Local settings and secrets for `pnpm run dev`.
+# Copy to .dev.vars (git-ignored). Every value is optional. Each key set here
+# reaches the local Worker (cloudflare.config.ts declares it in development
+# mode) and overrides the config's value. `pnpm run preview` doesn't read this
+# file. In production, set these as `bindings.text()` entries in
+# cloudflare.config.ts or with
+# `pnpm exec cf workers secrets update NAME --type secret_text`.
+# cloudflare.config.ts documents every variable.
+
+# `pnpm run dev` already sets ENVIRONMENT=development (cloudflare.config.ts):
+# relaxed origin checks for localhost and error details.
+# ENVIRONMENT=development
+
+# Public URL used in links in emails. Not needed locally. It also sets the
+# FreshBooks import's redirect URI (<APP_URL>/api/import/freshbooks/callback),
+# which FreshBooks requires to be https: to import locally, open the app
+# through an https tunnel (e.g. `cloudflared tunnel --url http://localhost:5173`)
+# and set APP_URL to the tunnel's address. See docs/importing-from-freshbooks.md.
+# APP_URL=http://localhost:5173
+
+# Encrypts secrets saved in Settings (SMTP password, API keys), bank
+# credentials and the FreshBooks import's client secret and tokens.
+# 32+ characters. Required to connect a live bank account, and to connect
+# FreshBooks when ENVIRONMENT is not "development". e.g. openssl rand -base64 32
+# SETTINGS_ENCRYPTION_KEY=
+
+# Email: Cloudflare Email Service (the EMAIL binding; `pnpm run dev` only logs
+# the messages), an HTTP provider ...
+# EMAIL_PROVIDER=cloudflare
+# EMAIL_PROVIDER=resend
+# EMAIL_API_KEY=
+# EMAIL_FROM=billing@example.com
+# ... or SMTP (port 465 TLS or 587 STARTTLS). Also configurable in Settings → Email.
+# SMTP_HOST=
+# SMTP_PORT=587
+# SMTP_USER=
+# SMTP_PASS=
+
+# Online payments (Stripe Checkout) and the webhook at /api/webhooks/stripe.
+# Both are required; then switch Stripe on in Settings → Payments.
+# STRIPE_SECRET_KEY=
+# STRIPE_WEBHOOK_SECRET=
+
+# Bank feeds.
+# PLAID_CLIENT_ID=
+# PLAID_SECRET=
+# PLAID_ENV=sandbox            # or production
+# PLAID_COUNTRY_CODES=US,CA    # default: the business country
+# SIMPLEFIN_ALLOWED_HOSTS=simplefin.org,*.simplefin.org
+
+# First-run setup asks for this when set (12+ characters). Without it, a deployed
+# Worker asks for a one-time code printed to its log. Locally (localhost) setup
+# needs no code. e.g. openssl rand -hex 16
+# SETUP_TOKEN=
+
+# Development only (ignored unless ENVIRONMENT=development): send every
+# FreshBooks request of the in-app import (OAuth, API, file downloads) to this
+# origin instead of FreshBooks, e.g. a local mock FreshBooks API for tests.
+# FRESHBOOKS_API_BASE_URL=http://localhost:5390
+
+# Enables /api/admin/* for loading an imported database (pnpm run cf:export-seed). 16+ characters.
+# ADMIN_SEED_TOKEN=
+
+# AI categorization with Cloudflare Workers AI needs remote bindings, which
+# `pnpm run dev` leaves off. This is a shell variable, not a .dev.vars entry:
+#   FRESHBOS_REMOTE_BINDINGS=1 pnpm run dev   (after `pnpm exec cf auth login`)
+# See docs/ai-categorization.md.
